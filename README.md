@@ -21,7 +21,7 @@ parcels.json ──► Merge sort ──► Knapsack DP ──► chosen parcels
 
 Plain Python 3.8+, standard library only. `matplotlib` is needed **only** for charts, route maps and screenshots.
 
-![[runtime_chart.png]]
+[![[runtime_chart.png]]](https://github.com/haldershubham18/Daa_Capstone)
 
 ---
 
