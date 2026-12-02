@@ -21,6 +21,9 @@ parcels.json ──► Merge sort ──► Knapsack DP ──► chosen parcels
 
 Plain Python 3.8+, standard library only. `matplotlib` is needed **only** for charts, route maps and screenshots.
 
+<img width="1425" height="1125" alt="image" src="https://github.com/user-attachments/assets/bc52eff3-3ccc-4bc7-b7d9-fa168b113c9c" />
+
+
 <img width="1024" height="768" alt="runtime_chart" src="https://github.com/user-attachments/assets/967f6f8f-1199-4017-a205-5c74330b70ee" />
 
 ---
