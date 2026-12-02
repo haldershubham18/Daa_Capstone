@@ -1,0 +1,32 @@
+{
+ "name": "small_dataset",
+ "depot": "Depot",
+ "vehicle_capacity_kg": 25,
+ "speed_kmph": 30,
+ "service_minutes": 5,
+ "coords": {
+  "Depot": [0, 0], "J1": [3, 0], "Market": [4, 3], "College": [7, 1],
+  "J2": [6, 4], "Hospital": [9, 4], "Station": [2, 6], "Mall": [6, 7],
+  "Park": [10, 7], "Temple": [-1, 4], "Library": [9, -2]
+ },
+ "edges": [
+  ["Depot", "J1", 3.0], ["Depot", "Temple", 4.5], ["Depot", "Station", 6.5],
+  ["J1", "Market", 3.2], ["J1", "College", 4.6], ["J1", "Library", 6.5],
+  ["College", "Library", 3.8], ["College", "J2", 3.4], ["College", "Hospital", 4.0],
+  ["Market", "J2", 2.8], ["Market", "Station", 3.6], ["Market", "Temple", 5.4],
+  ["J2", "Hospital", 3.2], ["J2", "Mall", 3.1], ["Hospital", "Park", 3.4],
+  ["Mall", "Park", 4.3], ["Station", "Mall", 4.4], ["Station", "Temple", 4.3]
+ ],
+ "parcels": [
+  {"id": "P01", "destination": "Market",   "weight": 4, "priority": 5, "deadline_hrs": 3},
+  {"id": "P02", "destination": "College",  "weight": 6, "priority": 3, "deadline_hrs": 8},
+  {"id": "P03", "destination": "Hospital", "weight": 3, "priority": 5, "deadline_hrs": 4},
+  {"id": "P04", "destination": "Station",  "weight": 8, "priority": 2, "deadline_hrs": 12},
+  {"id": "P05", "destination": "Mall",     "weight": 5, "priority": 4, "deadline_hrs": 6},
+  {"id": "P06", "destination": "Park",     "weight": 7, "priority": 1, "deadline_hrs": 24},
+  {"id": "P07", "destination": "Temple",   "weight": 2, "priority": 3, "deadline_hrs": 10},
+  {"id": "P08", "destination": "Library",  "weight": 9, "priority": 2, "deadline_hrs": 20},
+  {"id": "P09", "destination": "Market",   "weight": 3, "priority": 4, "deadline_hrs": 5},
+  {"id": "P10", "destination": "Hospital", "weight": 5, "priority": 3, "deadline_hrs": 9}
+ ]
+}

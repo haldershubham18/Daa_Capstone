@@ -1,0 +1,2 @@
+# Only needed for charts / route maps / screenshots (the planner itself uses the standard library only)
+matplotlib>=3.5

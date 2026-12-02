@@ -1,0 +1,242 @@
+==============================================================================
+MINI-COURIER PLANNER  -  K.R. Mangalam University | DAA Capstone
+==============================================================================
+[Phase 1] Problem data
+
+Dataset          : small_dataset
+Road graph       : 11 nodes, 18 edges (depot = Depot)
+Vehicle          : capacity 25 kg | speed 30 km/h | 5 min service per stop
+Parcels          : 10 (total weight 52 kg)
+
+ID  | Destination | Weight kg | Priority | Deadline h | Value
+----+-------------+-----------+----------+------------+------
+P01 | Market      | 4         | 5        | 3          | 71   
+P02 | College     | 6         | 3        | 8          | 46   
+P03 | Hospital    | 3         | 5        | 4          | 70   
+P04 | Station     | 8         | 2        | 12         | 32   
+P05 | Mall        | 5         | 4        | 6          | 58   
+P06 | Park        | 7         | 1        | 24         | 10   
+P07 | Temple      | 2         | 3        | 10         | 44   
+P08 | Library     | 9         | 2        | 20         | 24   
+P09 | Market      | 3         | 4        | 5          | 59   
+P10 | Hospital    | 5         | 3        | 9          | 45    
+
+------------------------------------------------------------------------------
+TRIP 1  (departs at 0.00 h)
+------------------------------------------------------------------------------
+[Phase 2] Prioritisation
+Merge sort: earliest deadline first, ties -> higher priority first (stable)
+
+Rank | ID  | Destination | Deadline h | Priority | Weight kg
+-----+-----+-------------+------------+----------+----------
+1    | P01 | Market      | 3          | 5        | 4        
+2    | P03 | Hospital    | 4          | 5        | 3        
+3    | P09 | Market      | 5          | 4        | 3        
+4    | P05 | Mall        | 6          | 4        | 5        
+5    | P02 | College     | 8          | 3        | 6        
+6    | P10 | Hospital    | 9          | 3        | 5        
+7    | P07 | Temple      | 10         | 3        | 2        
+8    | P04 | Station     | 12         | 2        | 8        
+9    | P08 | Library     | 20         | 2        | 9        
+10   | P06 | Park        | 24         | 1        | 7        
+
+[Phase 2] Box filling
+0/1 knapsack (dynamic programming) - vehicle capacity 25 kg
+Best total value : 348
+Weight loaded    : 23 / 25 kg
+Parcels loaded   : 6 of 10
+
+ID  | Destination | Weight kg | Value | Deadline h | Priority
+----+-------------+-----------+-------+------------+---------
+P01 | Market      | 4         | 71    | 3          | 5       
+P03 | Hospital    | 3         | 70    | 4          | 5       
+P09 | Market      | 3         | 59    | 5          | 4       
+P05 | Mall        | 5         | 58    | 6          | 4       
+P02 | College     | 6         | 46    | 8          | 3       
+P07 | Temple      | 2         | 44    | 10         | 3       
+
+Left for later trips (4): P10, P04, P08, P06
+
+[Phase 3] Route
+Stops to visit (5 customers + depot): Depot, College, Hospital, Mall, Market, Temple
+
+Pairwise shortest distances from Dijkstra (km):
+         | Depot | College | Hospital | Mall | Market | Temple
+---------+-------+---------+----------+------+--------+-------
+Depot    | 0.0   | 7.6     | 11.6     | 10.9 | 6.2    | 4.5   
+College  | 7.6   | 0.0     | 4.0      | 6.5  | 6.2    | 11.6  
+Hospital | 11.6  | 4.0     | 0.0      | 6.3  | 6.0    | 11.4  
+Mall     | 10.9  | 6.5     | 6.3      | 0.0  | 5.9    | 8.7   
+Market   | 6.2   | 6.2     | 6.0      | 5.9  | 0.0    | 5.4   
+Temple   | 4.5   | 11.6    | 11.4     | 8.7  | 5.4    | 0.0   
+
+Nearest-neighbour tour : Depot -> Temple -> Market -> Mall -> Hospital -> College -> Depot
+
+Leg | From     | To       | km  | Road path (Dijkstra)
+----+----------+----------+-----+---------------------
+1   | Depot    | Temple   | 4.5 | Depot > Temple      
+2   | Temple   | Market   | 5.4 | Temple > Market     
+3   | Market   | Mall     | 5.9 | Market > J2 > Mall  
+4   | Mall     | Hospital | 6.3 | Mall > J2 > Hospital
+5   | Hospital | College  | 4.0 | Hospital > College  
+6   | College  | Depot    | 7.6 | College > J1 > Depot
+
+Total route length : 33.7 km
+Road nodes passed  : 10 (incl. junctions and the return to depot)
+
+[Phase 3] Delivery schedule
+Parcel | Stop     | Arrival h | Deadline h | Status 
+-------+----------+-----------+------------+--------
+P07    | Temple   | 0.15      | 10         | on time
+P01    | Market   | 0.41      | 3          | on time
+P09    | Market   | 0.41      | 5          | on time
+P05    | Mall     | 0.69      | 6          | on time
+P03    | Hospital | 0.99      | 4          | on time
+P02    | College  | 1.20      | 8          | on time
+
+Trip finishes back at depot at 1.54 h | late parcels: 0
+
+[Phase 4] Step timings
+Step                     | Time (ms)
+-------------------------+----------
+Merge sort (parcels)     | 0.020    
+Knapsack DP              | 0.032    
+Dijkstra distance matrix | 0.057    
+Nearest-neighbour tour   | 0.011    
+TOTAL                    | 0.119     
+
+------------------------------------------------------------------------------
+TRIP 2  (departs at 1.54 h)
+------------------------------------------------------------------------------
+[Phase 2] Prioritisation
+Merge sort: earliest deadline first, ties -> higher priority first (stable)
+
+Rank | ID  | Destination | Deadline h | Priority | Weight kg
+-----+-----+-------------+------------+----------+----------
+1    | P10 | Hospital    | 9          | 3        | 5        
+2    | P04 | Station     | 12         | 2        | 8        
+3    | P08 | Library     | 20         | 2        | 9        
+4    | P06 | Park        | 24         | 1        | 7        
+
+[Phase 2] Box filling
+0/1 knapsack (dynamic programming) - vehicle capacity 25 kg
+Best total value : 101
+Weight loaded    : 22 / 25 kg
+Parcels loaded   : 3 of 4
+
+ID  | Destination | Weight kg | Value | Deadline h | Priority
+----+-------------+-----------+-------+------------+---------
+P10 | Hospital    | 5         | 45    | 9          | 3       
+P04 | Station     | 8         | 32    | 12         | 2       
+P08 | Library     | 9         | 24    | 20         | 2       
+
+Left for later trips (1): P06
+
+[Phase 3] Route
+Stops to visit (3 customers + depot): Depot, Hospital, Library, Station
+
+Pairwise shortest distances from Dijkstra (km):
+         | Depot | Hospital | Library | Station
+---------+-------+----------+---------+--------
+Depot    | 0.0   | 11.6     | 9.5     | 6.5    
+Hospital | 11.6  | 0.0      | 7.8     | 9.6    
+Library  | 9.5   | 7.8      | 0.0     | 13.3   
+Station  | 6.5   | 9.6      | 13.3    | 0.0    
+
+Nearest-neighbour tour : Depot -> Station -> Hospital -> Library -> Depot
+
+Leg | From     | To       | km  | Road path (Dijkstra)            
+----+----------+----------+-----+---------------------------------
+1   | Depot    | Station  | 6.5 | Depot > Station                 
+2   | Station  | Hospital | 9.6 | Station > Market > J2 > Hospital
+3   | Hospital | Library  | 7.8 | Hospital > College > Library    
+4   | Library  | Depot    | 9.5 | Library > J1 > Depot            
+
+Total route length : 33.4 km
+Road nodes passed  : 9 (incl. junctions and the return to depot)
+
+[Phase 3] Delivery schedule
+Parcel | Stop     | Arrival h | Deadline h | Status 
+-------+----------+-----------+------------+--------
+P04    | Station  | 1.76      | 12         | on time
+P10    | Hospital | 2.16      | 9          | on time
+P08    | Library  | 2.50      | 20         | on time
+
+Trip finishes back at depot at 2.90 h | late parcels: 0
+
+[Phase 4] Step timings
+Step                     | Time (ms)
+-------------------------+----------
+Merge sort (parcels)     | 0.006    
+Knapsack DP              | 0.014    
+Dijkstra distance matrix | 0.024    
+Nearest-neighbour tour   | 0.004    
+TOTAL                    | 0.049     
+
+------------------------------------------------------------------------------
+TRIP 3  (departs at 2.90 h)
+------------------------------------------------------------------------------
+[Phase 2] Prioritisation
+Merge sort: earliest deadline first, ties -> higher priority first (stable)
+
+Rank | ID  | Destination | Deadline h | Priority | Weight kg
+-----+-----+-------------+------------+----------+----------
+1    | P06 | Park        | 24         | 1        | 7        
+
+[Phase 2] Box filling
+0/1 knapsack (dynamic programming) - vehicle capacity 25 kg
+Best total value : 10
+Weight loaded    : 7 / 25 kg
+Parcels loaded   : 1 of 1
+
+ID  | Destination | Weight kg | Value | Deadline h | Priority
+----+-------------+-----------+-------+------------+---------
+P06 | Park        | 7         | 10    | 24         | 1       
+
+Left for later trips (0): none
+
+[Phase 3] Route
+Stops to visit (1 customer + depot): Depot, Park
+
+Pairwise shortest distances from Dijkstra (km):
+      | Depot | Park
+------+-------+-----
+Depot | 0.0   | 15.0
+Park  | 15.0  | 0.0 
+
+Nearest-neighbour tour : Depot -> Park -> Depot
+
+Leg | From  | To    | km   | Road path (Dijkstra)                  
+----+-------+-------+------+---------------------------------------
+1   | Depot | Park  | 15.0 | Depot > J1 > College > Hospital > Park
+2   | Park  | Depot | 15.0 | Park > Hospital > College > J1 > Depot
+
+Total route length : 30.0 km
+Road nodes passed  : 9 (incl. junctions and the return to depot)
+
+[Phase 3] Delivery schedule
+Parcel | Stop | Arrival h | Deadline h | Status 
+-------+------+-----------+------------+--------
+P06    | Park | 3.40      | 24         | on time
+
+Trip finishes back at depot at 3.99 h | late parcels: 0
+
+[Phase 4] Step timings
+Step                     | Time (ms)
+-------------------------+----------
+Merge sort (parcels)     | 0.001    
+Knapsack DP              | 0.006    
+Dijkstra distance matrix | 0.015    
+Nearest-neighbour tour   | 0.002    
+TOTAL                    | 0.025     
+
+------------------------------------------------------------------------------
+SUMMARY OF ALL TRIPS
+------------------------------------------------------------------------------
+Trip | Parcels | Kg | Value | Stops | Route km | Depart h | Return h | Late
+-----+---------+----+-------+-------+----------+----------+----------+-----
+1    | 6       | 23 | 348   | 5     | 33.7     | 0.00     | 1.54     | 0   
+2    | 3       | 22 | 101   | 3     | 33.4     | 1.54     | 2.90     | 0   
+3    | 1       | 7  | 10    | 1     | 30.0     | 2.90     | 3.99     | 0   
+ALL  | 10      | 52 | 459   |       | 97.1     |          |          | 0   
+Undeliverable parcels (heavier than the vehicle): 0

@@ -1,0 +1,628 @@
+{
+ "name": "medium_dataset",
+ "depot": "Depot",
+ "vehicle_capacity_kg": 60,
+ "speed_kmph": 30,
+ "service_minutes": 5,
+ "coords": {
+  "Depot": [
+   15.0,
+   15.0
+  ],
+  "C001": [
+   9.7,
+   4.5
+  ],
+  "C002": [
+   19.5,
+   2.2
+  ],
+  "C003": [
+   16.1,
+   11.0
+  ],
+  "C004": [
+   1.7,
+   15.2
+  ],
+  "C005": [
+   1.1,
+   13.0
+  ],
+  "C006": [
+   2.1,
+   2.7
+  ],
+  "C007": [
+   12.7,
+   24.8
+  ],
+  "C008": [
+   3.7,
+   6.7
+  ],
+  "C009": [
+   18.8,
+   28.4
+  ],
+  "C010": [
+   17.3,
+   11.9
+  ],
+  "C011": [
+   29.3,
+   1.4
+  ],
+  "C012": [
+   25.8,
+   8.7
+  ],
+  "C013": [
+   4.3,
+   3.5
+  ],
+  "C014": [
+   9.3,
+   24.5
+  ],
+  "C015": [
+   5.4,
+   17.4
+  ],
+  "C016": [
+   19.2,
+   11.2
+  ],
+  "C017": [
+   16.4,
+   1.9
+  ],
+  "C018": [
+   1.8,
+   6.2
+  ],
+  "C019": [
+   20.4,
+   12.8
+  ],
+  "C020": [
+   9.4,
+   17.6
+  ],
+  "C021": [
+   13.6,
+   9.0
+  ],
+  "C022": [
+   23.8,
+   21.0
+  ],
+  "C023": [
+   7.3,
+   17.2
+  ],
+  "C024": [
+   15.8,
+   26.3
+  ]
+ },
+ "edges": [
+  [
+   "C001",
+   "C002",
+   10.1
+  ],
+  [
+   "C001",
+   "C003",
+   9.1
+  ],
+  [
+   "C001",
+   "C004",
+   13.4
+  ],
+  [
+   "C001",
+   "C005",
+   12.1
+  ],
+  [
+   "C001",
+   "C006",
+   7.8
+  ],
+  [
+   "C001",
+   "C008",
+   6.4
+  ],
+  [
+   "C001",
+   "C017",
+   7.2
+  ],
+  [
+   "C001",
+   "Depot",
+   11.8
+  ],
+  [
+   "C002",
+   "C011",
+   9.8
+  ],
+  [
+   "C002",
+   "C012",
+   9.1
+  ],
+  [
+   "C002",
+   "C017",
+   3.1
+  ],
+  [
+   "C002",
+   "Depot",
+   13.6
+  ],
+  [
+   "C003",
+   "C007",
+   14.2
+  ],
+  [
+   "C003",
+   "C010",
+   1.5
+  ],
+  [
+   "C003",
+   "C016",
+   3.1
+  ],
+  [
+   "C003",
+   "C021",
+   3.2
+  ],
+  [
+   "C003",
+   "Depot",
+   4.1
+  ],
+  [
+   "C004",
+   "C005",
+   2.3
+  ],
+  [
+   "C004",
+   "C015",
+   4.3
+  ],
+  [
+   "C004",
+   "Depot",
+   13.3
+  ],
+  [
+   "C005",
+   "C006",
+   10.3
+  ],
+  [
+   "C005",
+   "C015",
+   6.2
+  ],
+  [
+   "C006",
+   "C008",
+   4.3
+  ],
+  [
+   "C006",
+   "C013",
+   2.3
+  ],
+  [
+   "C006",
+   "C018",
+   3.5
+  ],
+  [
+   "C007",
+   "C009",
+   7.1
+  ],
+  [
+   "C007",
+   "C014",
+   3.4
+  ],
+  [
+   "C007",
+   "C024",
+   3.4
+  ],
+  [
+   "C007",
+   "Depot",
+   10.1
+  ],
+  [
+   "C008",
+   "C013",
+   3.3
+  ],
+  [
+   "C008",
+   "C018",
+   2.0
+  ],
+  [
+   "C009",
+   "C014",
+   10.3
+  ],
+  [
+   "C009",
+   "C022",
+   8.9
+  ],
+  [
+   "C009",
+   "C024",
+   3.7
+  ],
+  [
+   "C009",
+   "Depot",
+   13.9
+  ],
+  [
+   "C010",
+   "C011",
+   15.9
+  ],
+  [
+   "C010",
+   "C016",
+   2.0
+  ],
+  [
+   "C010",
+   "C019",
+   3.2
+  ],
+  [
+   "C010",
+   "C021",
+   4.7
+  ],
+  [
+   "C010",
+   "Depot",
+   3.9
+  ],
+  [
+   "C011",
+   "C012",
+   8.1
+  ],
+  [
+   "C015",
+   "C020",
+   4.0
+  ],
+  [
+   "C015",
+   "C023",
+   1.9
+  ],
+  [
+   "C016",
+   "C019",
+   2.0
+  ],
+  [
+   "C019",
+   "C022",
+   8.9
+  ],
+  [
+   "C020",
+   "C023",
+   2.1
+  ],
+  [
+   "C020",
+   "Depot",
+   6.2
+  ]
+ ],
+ "parcels": [
+  {
+   "id": "P0001",
+   "destination": "C024",
+   "weight": 8,
+   "priority": 3,
+   "deadline_hrs": 21
+  },
+  {
+   "id": "P0002",
+   "destination": "C003",
+   "weight": 2,
+   "priority": 5,
+   "deadline_hrs": 15
+  },
+  {
+   "id": "P0003",
+   "destination": "C006",
+   "weight": 6,
+   "priority": 2,
+   "deadline_hrs": 17
+  },
+  {
+   "id": "P0004",
+   "destination": "C014",
+   "weight": 1,
+   "priority": 1,
+   "deadline_hrs": 19
+  },
+  {
+   "id": "P0005",
+   "destination": "C019",
+   "weight": 6,
+   "priority": 3,
+   "deadline_hrs": 24
+  },
+  {
+   "id": "P0006",
+   "destination": "C012",
+   "weight": 10,
+   "priority": 4,
+   "deadline_hrs": 20
+  },
+  {
+   "id": "P0007",
+   "destination": "C015",
+   "weight": 2,
+   "priority": 1,
+   "deadline_hrs": 10
+  },
+  {
+   "id": "P0008",
+   "destination": "C016",
+   "weight": 12,
+   "priority": 1,
+   "deadline_hrs": 3
+  },
+  {
+   "id": "P0009",
+   "destination": "C024",
+   "weight": 12,
+   "priority": 3,
+   "deadline_hrs": 22
+  },
+  {
+   "id": "P0010",
+   "destination": "C019",
+   "weight": 11,
+   "priority": 4,
+   "deadline_hrs": 11
+  },
+  {
+   "id": "P0011",
+   "destination": "C023",
+   "weight": 7,
+   "priority": 3,
+   "deadline_hrs": 2
+  },
+  {
+   "id": "P0012",
+   "destination": "C015",
+   "weight": 6,
+   "priority": 2,
+   "deadline_hrs": 21
+  },
+  {
+   "id": "P0013",
+   "destination": "C004",
+   "weight": 8,
+   "priority": 1,
+   "deadline_hrs": 8
+  },
+  {
+   "id": "P0014",
+   "destination": "C010",
+   "weight": 3,
+   "priority": 2,
+   "deadline_hrs": 14
+  },
+  {
+   "id": "P0015",
+   "destination": "C013",
+   "weight": 8,
+   "priority": 1,
+   "deadline_hrs": 7
+  },
+  {
+   "id": "P0016",
+   "destination": "C015",
+   "weight": 7,
+   "priority": 5,
+   "deadline_hrs": 10
+  },
+  {
+   "id": "P0017",
+   "destination": "C005",
+   "weight": 7,
+   "priority": 5,
+   "deadline_hrs": 10
+  },
+  {
+   "id": "P0018",
+   "destination": "C023",
+   "weight": 7,
+   "priority": 3,
+   "deadline_hrs": 23
+  },
+  {
+   "id": "P0019",
+   "destination": "C013",
+   "weight": 4,
+   "priority": 2,
+   "deadline_hrs": 4
+  },
+  {
+   "id": "P0020",
+   "destination": "C006",
+   "weight": 3,
+   "priority": 2,
+   "deadline_hrs": 23
+  },
+  {
+   "id": "P0021",
+   "destination": "C008",
+   "weight": 1,
+   "priority": 4,
+   "deadline_hrs": 20
+  },
+  {
+   "id": "P0022",
+   "destination": "C006",
+   "weight": 5,
+   "priority": 3,
+   "deadline_hrs": 2
+  },
+  {
+   "id": "P0023",
+   "destination": "C005",
+   "weight": 7,
+   "priority": 5,
+   "deadline_hrs": 13
+  },
+  {
+   "id": "P0024",
+   "destination": "C020",
+   "weight": 10,
+   "priority": 3,
+   "deadline_hrs": 6
+  },
+  {
+   "id": "P0025",
+   "destination": "C023",
+   "weight": 9,
+   "priority": 5,
+   "deadline_hrs": 22
+  },
+  {
+   "id": "P0026",
+   "destination": "C022",
+   "weight": 12,
+   "priority": 1,
+   "deadline_hrs": 16
+  },
+  {
+   "id": "P0027",
+   "destination": "C022",
+   "weight": 9,
+   "priority": 4,
+   "deadline_hrs": 14
+  },
+  {
+   "id": "P0028",
+   "destination": "C013",
+   "weight": 7,
+   "priority": 1,
+   "deadline_hrs": 17
+  },
+  {
+   "id": "P0029",
+   "destination": "C021",
+   "weight": 7,
+   "priority": 1,
+   "deadline_hrs": 8
+  },
+  {
+   "id": "P0030",
+   "destination": "C003",
+   "weight": 4,
+   "priority": 4,
+   "deadline_hrs": 7
+  },
+  {
+   "id": "P0031",
+   "destination": "C004",
+   "weight": 6,
+   "priority": 5,
+   "deadline_hrs": 3
+  },
+  {
+   "id": "P0032",
+   "destination": "C004",
+   "weight": 1,
+   "priority": 5,
+   "deadline_hrs": 6
+  },
+  {
+   "id": "P0033",
+   "destination": "C018",
+   "weight": 2,
+   "priority": 3,
+   "deadline_hrs": 21
+  },
+  {
+   "id": "P0034",
+   "destination": "C001",
+   "weight": 2,
+   "priority": 2,
+   "deadline_hrs": 21
+  },
+  {
+   "id": "P0035",
+   "destination": "C013",
+   "weight": 3,
+   "priority": 3,
+   "deadline_hrs": 13
+  },
+  {
+   "id": "P0036",
+   "destination": "C020",
+   "weight": 6,
+   "priority": 4,
+   "deadline_hrs": 5
+  },
+  {
+   "id": "P0037",
+   "destination": "C004",
+   "weight": 8,
+   "priority": 4,
+   "deadline_hrs": 17
+  },
+  {
+   "id": "P0038",
+   "destination": "C016",
+   "weight": 5,
+   "priority": 1,
+   "deadline_hrs": 6
+  },
+  {
+   "id": "P0039",
+   "destination": "C004",
+   "weight": 12,
+   "priority": 3,
+   "deadline_hrs": 10
+  },
+  {
+   "id": "P0040",
+   "destination": "C016",
+   "weight": 12,
+   "priority": 2,
+   "deadline_hrs": 18
+  }
+ ]
+}

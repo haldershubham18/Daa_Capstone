@@ -1,0 +1,19 @@
+CORRECTNESS EVIDENCE  (every check compares the project's algorithm against a trusted reference)
+
+1. Sorting        : merge / insertion / quick sort all match sorted()      300/300 random lists
+                   merge sort kept equal-key parcels in input order        300/300
+
+2. Knapsack DP    : optimal value == brute force over all 2^n subsets     300/300 random instances
+   Greedy (value/weight ratio) was optimal in 219/300 instances; avg 98.7% of optimal, worst 72.8%  -> DP is needed
+
+3. Dijkstra       : distances == Floyd-Warshall on random road graphs      60/60 graphs (V = 5..30)
+
+4. Nearest neighbour (4-8 stops, compared with brute-force optimal tour, 150 instances):
+   never shorter than optimal (sanity)  : yes
+   found the exact optimum              : 52/150
+   average length / optimal             : 1.043
+   worst length / optimal               : 1.244
+
+5. small_dataset, trip 1:
+   knapsack value 348 == brute force 348
+   nearest-neighbour route 33.7 km vs optimal 33.7 km (+0.0% longer)
