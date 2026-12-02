@@ -35,7 +35,7 @@ Why this value formula? Priority is the main driver (10 points per level), and a
 
 ### 2.3 Dataset file (JSON)
 
-See the README for the schema. The loader validates: unique parcel ids, destinations exist in the graph, weight >= 1, priority 1..5, deadline >= 1, depot exists, edge weights non-negative.
+See the README for the schema. The loader validates: unique parcel ids, destinations exist in the graph, weight >= 1, priority 1..5, deadline >= 1, depot exists, edge weights non-negative, vehicle capacity >= 1 kg, finite positive speed, and finite non-negative service time.
 
 ### 2.4 Vehicle and time model
 

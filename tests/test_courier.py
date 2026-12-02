@@ -175,6 +175,22 @@ class TestPlanner(unittest.TestCase):
         with self.assertRaises(ValueError):
             dataset_from_dict(raw)
 
+    def test_bad_vehicle_settings_are_rejected(self):
+        cases = [
+            ({"vehicle_capacity_kg": 0}, "vehicle_capacity_kg"),
+            ({"vehicle_capacity_kg": -1}, "vehicle_capacity_kg"),
+            ({"speed_kmph": 0}, "speed_kmph"),
+            ({"speed_kmph": float("inf")}, "speed_kmph"),
+            ({"service_minutes": -1}, "service_minutes"),
+            ({"service_minutes": float("nan")}, "service_minutes"),
+        ]
+        for settings, message in cases:
+            with self.subTest(settings=settings):
+                raw = generate_raw("t", 5, 2, seed=1)
+                raw.update(settings)
+                with self.assertRaisesRegex(ValueError, message):
+                    dataset_from_dict(raw)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

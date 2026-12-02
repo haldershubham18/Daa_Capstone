@@ -25,6 +25,16 @@ class Dataset:
 
 def dataset_from_dict(raw: dict) -> Dataset:
     """Build + validate a Dataset from the JSON structure documented in docs/01_phase1_design.md."""
+    capacity = int(raw["vehicle_capacity_kg"])
+    speed_kmph = float(raw.get("speed_kmph", 30))
+    service_minutes = float(raw.get("service_minutes", 5))
+    if capacity < 1:
+        raise ValueError("vehicle_capacity_kg must be >= 1 kg")
+    if not math.isfinite(speed_kmph) or speed_kmph <= 0:
+        raise ValueError("speed_kmph must be a finite number > 0")
+    if not math.isfinite(service_minutes) or service_minutes < 0:
+        raise ValueError("service_minutes must be a finite number >= 0")
+
     g = Graph()
     for node, xy in raw.get("coords", {}).items():
         g.add_node(node, xy)
@@ -54,9 +64,9 @@ def dataset_from_dict(raw: dict) -> Dataset:
     return Dataset(
         name=raw.get("name", "dataset"),
         depot=depot,
-        capacity=int(raw["vehicle_capacity_kg"]),
-        speed_kmph=float(raw.get("speed_kmph", 30)),
-        service_minutes=float(raw.get("service_minutes", 5)),
+        capacity=capacity,
+        speed_kmph=speed_kmph,
+        service_minutes=service_minutes,
         graph=g,
         parcels=parcels,
     )
